@@ -1,0 +1,114 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "RojterHub by NYX-CODE",
+    LoadingTitle = "RojterHub",
+    LoadingSubtitle = "by NYX-CODE",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "NYXCODE"
+    },
+    Discord = {
+        Enabled = false
+    },
+    KeySystem = false
+})
+
+-- Animacja tytułu
+spawn(function()
+    local toggle = false
+    while true do
+        Window:SetName(toggle and "NYX-CODE HUB ★" or "NYX-CODE HUB")
+        toggle = not toggle
+        wait(0.5)
+    end
+end)
+
+local MainTab = Window:CreateTab("Skrypty", "scroll-text")
+
+-- Przykładowe skrypty do ładowania
+MainTab:CreateButton({
+    Name = "Infinite Yield",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Ładowanie...",
+            Content = "Ładuję Infinite Yield!",
+            Duration = 2
+        })
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Dark Dex Explorer",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Ładowanie...",
+            Content = "Ładuję Dark Dex!",
+            Duration = 2
+        })
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"))()
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Rojter-ChatBypass",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Ładowanie...",
+            Content = "Ładuję Rojter-ChatBypass!",
+            Duration = 2,
+        })
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/PAblosEcsobar/Rojter-ChatBypass/refs/heads/main/Rojter-ChatBypass"))()
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Sirius Menu",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Ładowanie...",
+            Content = "Ładuję Sirius Menu!",
+            Duration = 2,
+        })
+        loadstring(game:HttpGet('https://sirius.menu/sirius'))()
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Rojter-AntiFling",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Ładowanie...",
+            Content = "Ładuję Rojter-AntiFling!",
+            Duration = 2,
+        })
+        loadstring(game:HttpGet("https://pastebin.com/raw/nCd7B5QP"))()
+    end
+})
+
+local InfoTab = Window:CreateTab("O NYX-CODE", 7734068321)
+InfoTab:CreateParagraph({
+    Title = "Autor",
+    Content = "Stworzono przez NYX-CODE\nStyl: Niebiesko-fioletowy\nMiłego korzystania!\n"
+})
+InfoTab:CreateButton({
+    Name = "Dołącz do NYX-CODE",
+    Callback = function()
+        setclipboard("https://discord.gg/KZPDaGXsnk") -- zamień na swój link
+        Rayfield:Notify({
+            Title = "Discord",
+            Content = "Link do Discorda został skopiowany do schowka!",
+            Duration = 3,
+            Image = "clipboard-check",
+        })
+    end
+})
+
+-- Gotowe powiadomienie
+Rayfield:Notify({
+    Title = "NYX-HUB",
+    Content = "Hub załadowany pomyślnie!",
+    Duration = 3,
+    Image = "check",
+})
